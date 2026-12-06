@@ -18,16 +18,16 @@ is locked read-only.
 | Every jurisdiction and repo | [catalog.json](https://chihacknight.github.io/govbot/catalog.json) · [llms.txt](https://chihacknight.github.io/govbot/llms.txt) |
 | Where this copy came from | [PROVENANCE.md](PROVENANCE.md) |
 
+## Known gaps
+- Actions before 2025-11-27 carry 2025-11-27 as `first_seen`, not the date they happened: that is when Govbot's record of this session starts.
+- OpenStates lists 6,159 records for this session; this repo has 4,495. The difference is not missing legislation: OpenStates keeps an old record for a bill draft after it is introduced (1,662 such records), and two Senate numbers, SB 6 and SB 85, for drafts introduced instead as HB 117 and HB 161.
+
 ## Layout
 `country:us/state:mt/sessions/2025/bills/{bill id}/`
 - `metadata.json`: the bill (title, sponsors, actions, versions, sources)
 - `action_logs.jsonl`: one line per action. `first_seen` is the date of the first scrape that had it.
 - `vote_event_logs.jsonl`: one line per roll call. A vote can appear more than once; the last line per `id` is the current one.
 - `files/`: bill text (PDFs and web pages) and its extracted text, for the bills that have them
-
-## Known gaps
-- Actions before 2025-11-27 carry 2025-11-27 as `first_seen`, not the date they happened: that is when Govbot's record of this session starts.
-- OpenStates lists 6,159 records for this session; this repo has 4,495. The difference is not missing legislation: OpenStates keeps an old record for a bill draft after it is introduced (1,662 such records), and two Senate numbers, SB 6 and SB 85, for drafts introduced instead as HB 117 and HB 161.
 
 ## Licence
 Data: CC BY 4.0. Credit "Govbot (Chi Hack Night)".
